@@ -143,6 +143,8 @@ func init() {
 				Category: "API RESOURCE",
 				Suggest:  true,
 				Commands: []*cli.Command{
+					&transparenzregisterDeleteCredentialsV1,
+					&transparenzregisterListCredentialsV1,
 					&transparenzregisterSetCredentialsV1,
 				},
 			},

@@ -1,6 +1,6 @@
 # Openregister CLI
 
-The official CLI for the [Openregister REST API](docs.openregister.de).
+The official CLI for the [Openregister REST API](https://docs.openregister.de).
 
 It is generated with [Stainless](https://www.stainless.com/).
 
@@ -57,18 +57,13 @@ For details about specific commands, use the `--help` flag.
 
 ### Environment variables
 
-| Environment variable   | Description            | Required |
-| ---------------------- | ---------------------- | -------- |
-| `OPENREGISTER_API_KEY` | API Key Authentication |
-
-Provide your API key as a Bearer token in the Authorization header.
-| yes |
+| Environment variable   | Required |
+| ---------------------- | -------- |
+| `OPENREGISTER_API_KEY` | yes      |
 
 ### Global flags
 
-- `--api-key` - API Key Authentication
-  Provide your API key as a Bearer token in the Authorization header.
-  (can also be set with `OPENREGISTER_API_KEY` env var)
+- `--api-key` (can also be set with `OPENREGISTER_API_KEY` env var)
 - `--help` - Show command line usage
 - `--debug` - Enable debug logging (includes HTTP request/response details)
 - `--version`, `-v` - Show the CLI version
