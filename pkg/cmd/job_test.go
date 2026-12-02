@@ -17,6 +17,7 @@ func TestJobCreateV1(t *testing.T) {
 			"job", "create-v1",
 			"--company-id", "company_id",
 			"--type", "company",
+			"--credential-name", "credential_name",
 			"--document-category", "current_printout",
 		)
 	})
@@ -26,6 +27,7 @@ func TestJobCreateV1(t *testing.T) {
 		pipeData := []byte("" +
 			"company_id: company_id\n" +
 			"type: company\n" +
+			"credential_name: credential_name\n" +
 			"document_category: current_printout\n")
 		mocktest.TestRunMockTestWithPipeAndFlags(
 			t, pipeData,
