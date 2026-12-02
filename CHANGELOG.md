@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.8.0](https://github.com/oregister/openregister-cli/compare/v0.7.0...v0.8.0) (2026-12-02)
+
+
+### Features
+
+* add Transparenzregister jobs ([#18](https://github.com/oregister/openregister-cli/issues/18)) ([0a33478](https://github.com/oregister/openregister-cli/commit/0a3347829720476c5dc94202624c4535475073ef))
+* list and delete Transparenzregister credentials ([#16](https://github.com/oregister/openregister-cli/issues/16)) ([7f9bc35](https://github.com/oregister/openregister-cli/commit/7f9bc35bc3f5794eccfa3dae21fbacfee867d153))
+
 ## [0.7.0](https://github.com/oregister/openregister-cli/compare/v0.6.0...v0.7.0) (2026-11-05)
 
 
