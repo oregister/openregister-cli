@@ -27,9 +27,14 @@ var jobCreateV1 = cli.Command{
 		},
 		&requestflag.Flag[string]{
 			Name:     "type",
-			Usage:    `Allowed values: "company", "owners", "document".`,
+			Usage:    `Allowed values: "company", "owners", "document", "transparenzregister".`,
 			Required: true,
 			BodyPath: "type",
+		},
+		&requestflag.Flag[string]{
+			Name:     "credential-name",
+			Usage:    "Name of the stored Transparenzregister credentials a `transparenzregister` job orders with, as stored with\n`POST /v1/transparenzregister/credentials`. Defaults to `default`; `sandbox` uses the Transparenzregister\ntest environment. Only allowed for `transparenzregister` jobs.\nExample: default\n",
+			BodyPath: "credential_name",
 		},
 		&requestflag.Flag[string]{
 			Name:     "document-category",
