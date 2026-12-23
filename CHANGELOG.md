@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.9.0](https://github.com/oregister/openregister-cli/compare/v0.8.0...v0.9.0) (2026-12-23)
+
+
+### Features
+
+* add the match-company-v1 command ([#19](https://github.com/oregister/openregister-cli/issues/19)) ([9115aea](https://github.com/oregister/openregister-cli/commit/9115aea450a597c6a1607317bd7b3a9bba23bc52))
+
+
+### Chores
+
+* use Go SDK v2.15.0 ([#21](https://github.com/oregister/openregister-cli/issues/21)) ([d923c51](https://github.com/oregister/openregister-cli/commit/d923c511b24b281fdc3ac67f742b9a13d8d27020))
+
 ## [0.8.0](https://github.com/oregister/openregister-cli/compare/v0.7.0...v0.8.0) (2026-12-02)
 
 
