@@ -202,3 +202,72 @@ func TestSearchLookupCompanyByURL(t *testing.T) {
 		)
 	})
 }
+
+func TestSearchMatchCompanyV1(t *testing.T) {
+	t.Skip("Mock server tests are disabled")
+	t.Run("regular flags", func(t *testing.T) {
+		mocktest.TestRunMockTestWithFlags(
+			t,
+			"--api-key", "string",
+			"search", "match-company-v1",
+			"--address", "{city: city, street: street, text: text, zip: zip}",
+			"--city", "city",
+			"--lei", "lei",
+			"--name", "name",
+			"--options", "{limit: 0}",
+			"--register", "{court: court, number: number, text: text, type: HRB}",
+			"--vat-id", "vat_id",
+		)
+	})
+
+	t.Run("inner flags", func(t *testing.T) {
+		// Check that inner flags have been set up correctly
+		requestflag.CheckInnerFlags(searchMatchCompanyV1)
+
+		// Alternative argument passing style using inner flags
+		mocktest.TestRunMockTestWithFlags(
+			t,
+			"--api-key", "string",
+			"search", "match-company-v1",
+			"--address.city", "city",
+			"--address.street", "street",
+			"--address.text", "text",
+			"--address.zip", "zip",
+			"--city", "city",
+			"--lei", "lei",
+			"--name", "name",
+			"--options.limit", "0",
+			"--register.court", "court",
+			"--register.number", "number",
+			"--register.text", "text",
+			"--register.type", "HRB",
+			"--vat-id", "vat_id",
+		)
+	})
+
+	t.Run("piping data", func(t *testing.T) {
+		// Test piping YAML data over stdin
+		pipeData := []byte("" +
+			"address:\n" +
+			"  city: city\n" +
+			"  street: street\n" +
+			"  text: text\n" +
+			"  zip: zip\n" +
+			"city: city\n" +
+			"lei: lei\n" +
+			"name: name\n" +
+			"options:\n" +
+			"  limit: 0\n" +
+			"register:\n" +
+			"  court: court\n" +
+			"  number: number\n" +
+			"  text: text\n" +
+			"  type: HRB\n" +
+			"vat_id: vat_id\n")
+		mocktest.TestRunMockTestWithPipeAndFlags(
+			t, pipeData,
+			"--api-key", "string",
+			"search", "match-company-v1",
+		)
+	})
+}

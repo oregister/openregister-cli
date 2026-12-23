@@ -16,7 +16,7 @@ import (
 
 var jobCreateV1 = cli.Command{
 	Name:    "create-v1",
-	Usage:   "Start a realtime request without waiting for it. The request returns at once\nwith a pending job. Use this instead of `realtime=true` when your client cannot\nkeep a request open for the minutes the Handelsregister may take.",
+	Usage:   "Start a job",
 	Suggest: true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
@@ -33,7 +33,7 @@ var jobCreateV1 = cli.Command{
 		},
 		&requestflag.Flag[string]{
 			Name:     "credential-name",
-			Usage:    "Name of the stored Transparenzregister credentials a `transparenzregister` job orders with, as stored with\n`POST /v1/transparenzregister/credentials`. Defaults to `default`; `sandbox` uses the Transparenzregister\ntest environment. Only allowed for `transparenzregister` jobs.\nExample: default\n",
+			Usage:    "Name of the stored Transparenzregister credentials to use. Only allowed for `transparenzregister` jobs.\nExample: default\n",
 			BodyPath: "credential_name",
 		},
 		&requestflag.Flag[string]{
@@ -48,7 +48,7 @@ var jobCreateV1 = cli.Command{
 
 var jobGetV1 = cli.Command{
 	Name:    "get-v1",
-	Usage:   "Get a job's status and, once it completed, its result in `results`. Polling is\nfree.",
+	Usage:   "Get a job",
 	Suggest: true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{

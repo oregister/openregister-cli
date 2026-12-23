@@ -94,6 +94,7 @@ func init() {
 					&searchFindInsolvenciesV1,
 					&searchFindPersonV1,
 					&searchLookupCompanyByURL,
+					&searchMatchCompanyV1,
 				},
 			},
 			{
