@@ -16,7 +16,7 @@ import (
 
 var transparenzregisterExtractCreateV1 = cli.Command{
 	Name:    "create-v1",
-	Usage:   "Submit a Transparenzregister extract request and return an extract resource with\nprocessing status.",
+	Usage:   "Submit Transparenzregister extract request",
 	Suggest: true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
@@ -36,7 +36,7 @@ var transparenzregisterExtractCreateV1 = cli.Command{
 
 var transparenzregisterExtractGetV1 = cli.Command{
 	Name:    "get-v1",
-	Usage:   "Get the results of a Transparenzregister extract request. This endpoint handles\nall internal complexity including polling request status, selecting all\navailable documents, creating Transparenzregister baskets, and returning\ndownload URLs when ready. If the request is still processing, it will return a\npending status. Polling reuses the credential mode stored on the extract at\ncreate time. Sandbox extracts keep using the Transparenzregister test client\nautomatically; no credential header is accepted on this endpoint.",
+	Usage:   "Get Transparenzregister extract",
 	Suggest: true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
